@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>小说阅读时间计算器｜100 万字要看多久 - 读到几点</title>
+ <meta name="description" content="按小说总字数、已读字数、每分钟阅读速度和每天阅读时长，估算剩余小时、读完日期和最后一天的阅读量。附 10 万到 300 万字的时间对照表。">
+ <meta name="theme-color" content="#303276">
+ <link rel="canonical" href="https://hellcase.github.io/">
+ <link rel="icon" href="/icon.svg" type="image/svg+xml">
+ <meta property="og:locale" content="zh_CN">
+ <meta property="og:site_name" content="读到几点">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="小说阅读时间计算器｜100 万字要看多久 - 读到几点">
+ <meta property="og:description" content="按小说总字数、已读字数、每分钟阅读速度和每天阅读时长，估算剩余小时、读完日期和最后一天的阅读量。附 10 万到 300 万字的时间对照表。">
+ <meta property="og:url" content="https://hellcase.github.io/">
+ <meta property="og:image" content="https://hellcase.github.io/cover.png">
+ <meta property="og:image:alt" content="读到几点，月夜里坐在书上的小猫">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <link rel="stylesheet" href="/style.css">
+ <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hellcase.github.io/#site","name":"读到几点","url":"https://hellcase.github.io/","inLanguage":"zh-CN"},{"@type":"WebApplication","name":"小说阅读时间计算器","url":"https://hellcase.github.io/","description":"按小说总字数、已读字数、每分钟阅读速度和每天阅读时长，估算剩余小时、读完日期和最后一天的阅读量。附 10 万到 300 万字的时间对照表。","inLanguage":"zh-CN","isPartOf":{"@id":"https://hellcase.github.io/#site"},"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}]}</script>
+ <script type="module" src="/app.js"></script>
+</head>
+<body data-tool="home">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap nav"><a class="brand" href="/"><img src="/icon.svg" alt="" width="38" height="38">读到几点</a>
+<nav aria-label="阅读工具"><a href="/" aria-current="page">小说估时</a><a href="/speed.html">阅读测速</a><a href="/count.html">字数统计</a><a href="/plan.html">读书计划</a><a href="/million.html">百万字指南</a></nav></div></header>
+<main id="main"><div class="scene"><div class="wrap">
+ <div class="heading"><h1>小说阅读时间计算器</h1><p>从已读的地方接着算，看看还要读多久、哪天能读完。</p></div>
+ <img src="/evening.svg" width="800" height="330" class="art" fetchpriority="high" alt="">
+</div></div>
+<div class="wrap content">
+ <noscript>开启 JavaScript 可使用交互工具，下方的算例和说明可以直接阅读。</noscript>
+
+<section class="panel split" aria-label="小说估时工具">
+  <div class="controls">
+    <div class="row"><h2>阅读设置</h2><button class="quiet" id="reset" type="button">重置</button></div>
+    <div class="grid">
+      <div class="field"><div class="label"><label for="total">小说总字数</label></div><div class="input"><input id="total" name="total" type="number" inputmode="decimal" value="100" min="0.0001" max="100000" step="0.0001" required><span class="unit">万字</span></div></div>
+      <div class="field"><div class="label"><label for="read">已读字数</label></div><div class="input"><input id="read" name="read" type="number" inputmode="decimal" value="0" min="0" max="100000" step="0.0001" required><span class="unit">万字</span></div></div>
+      <div class="field"><div class="label"><label for="rate">阅读速度</label><a class="small" href="/speed.html" id="measure">测一下</a></div><div class="input"><input id="rate" name="rate" type="number" inputmode="numeric" value="500" min="1" max="100000" step="1" required><span class="unit">字/分钟</span></div></div>
+      <div class="field"><div class="label"><label for="daily">每天阅读</label></div><div class="input"><input id="daily" name="daily" type="number" inputmode="numeric" value="30" min="1" max="1440" step="1" required><span class="unit">分钟</span></div></div>
+    </div>
+    <div class="choices"><span>每天读</span><button type="button" data-min="15" aria-pressed="false">15 分钟</button><button type="button" data-min="30" aria-pressed="true">30 分钟</button><button type="button" data-min="60" aria-pressed="false">60 分钟</button><button type="button" data-min="90" aria-pressed="false">90 分钟</button></div>
+    <p class="note">1 万字填 1，3,500 字填 0.35。<a href="/count.html">统计一章字数</a></p>
+    <p id="notice" role="status"></p>
+  </div>
+  <div class="result" id="result">
+    <div aria-live="polite" aria-atomic="true">
+      <div class="result-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>剩余阅读时间</div>
+      <p class="total" id="duration"><b>33</b> 小时 <b>20</b> 分钟</p>
+      <div class="line"><span id="words">剩余 1,000,000 字</span><span id="progress">已读 0%</span></div>
+      <div class="track"><span id="bar"></span></div>
+      <dl><div><dt>还需要</dt><dd id="days">67 天</dd></div><div><dt>预计读完</dt><dd id="finish">从今天算起</dd></div></dl>
+      <p id="last" class="sub">每天读 15,000 字，最后一天读 20 分钟。</p>
+    </div>
+    <a class="primary" id="make" href="/plan.html#unit=word&amp;total=1000000&amp;read=0&amp;days=67">生成每日阅读计划 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+<article class="prose">
+ <h2>不同长度的小说，分别要读多久？</h2>
+ <p>假设每分钟读 500 字，每天读半小时，一天能读 15,000 字。一本 30 万字的小说刚好读 20 天。换成 100 万字，连续读大约需要 33 小时 20 分钟，分到每天则需要 67 天。</p>
+ <div class="scroll"><table><caption>从头开始读，每分钟 500 字。点字数可载入对应示例。</caption><thead><tr><th scope="col">全书字数</th><th scope="col">总阅读时间</th><th scope="col">每天 30 分钟</th><th scope="col">每天 1 小时</th></tr></thead><tbody><tr><th scope="row"><a href="/#total=10" data-book="10">10 万字</a></th><td>3 小时 20 分钟</td><td>7 天</td><td>4 天</td></tr><tr><th scope="row"><a href="/#total=20" data-book="20">20 万字</a></th><td>6 小时 40 分钟</td><td>14 天</td><td>7 天</td></tr><tr><th scope="row"><a href="/#total=30" data-book="30">30 万字</a></th><td>10 小时</td><td>20 天</td><td>10 天</td></tr><tr><th scope="row"><a href="/#total=50" data-book="50">50 万字</a></th><td>16 小时 40 分钟</td><td>34 天</td><td>17 天</td></tr><tr><th scope="row"><a href="/#total=100" data-book="100">100 万字</a></th><td>33 小时 20 分钟</td><td>67 天</td><td>34 天</td></tr><tr><th scope="row"><a href="/#total=200" data-book="200">200 万字</a></th><td>66 小时 40 分钟</td><td>134 天</td><td>67 天</td></tr><tr><th scope="row"><a href="/#total=300" data-book="300">300 万字</a></th><td>100 小时</td><td>200 天</td><td>100 天</td></tr></tbody></table></div>
+ <h2>怎么估算剩下的阅读时间？</h2>
+ <p>先用全书字数减去已读字数，再除以每分钟读的字数。比如 80 万字已读四分之一，还剩 60 万字。每分钟读 400 字，需要 1,500 分钟，也就是 25 小时。每天通勤读 40 分钟，第 38 天就能读完。</p>
+ <p>只知道读到第几章时，可以从头、中、尾各挑一章，<a href="/count.html">统计字数</a>后取平均，再乘剩余章数。长短章差别很大时，按卷分别估算更合适。想按章打卡，可以直接用<a href="/plan.html">阅读计划计算器</a>。</p>
+ <section class="faq"><h2>常见问题</h2><details><summary>每分钟 500 字是标准阅读速度吗？</summary><p>500 只是可修改的示例。对白、动作和需要来回看的设定读起来速度不同。可以先做一次<a href='/speed.html'>中文阅读速度测试</a>，再用你正在读的一章校正。</p></details><details><summary>阅读时间包括停顿和休息吗？</summary><p>只算真正阅读的时间。如果午休有半小时，其中十分钟需要走路和收拾东西，每天阅读就填 20 分钟。分钟和天数按实际余量向上取整。</p></details><details><summary>读完日期为什么把今天也算上？</summary><p>默认今天能读满设定时长。若今晚已经读过了，在每日计划中把开始日期改成明天，也能跳过周末。</p></details><details><summary>小说还在连载怎么办？</summary><p>按当前已更新的总字数计算，结果表示追平目前进度的时间。如果作者每天更新 4,000 字，你每天读 15,000 字，积压的部分每天只减少 11,000 字。</p></details></section>
+</article>
+ <aside><h2>继续探索</h2><div><a href="/speed.html">中文阅读速度测试 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/count.html">在线中文字数统计 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/plan.html">阅读计划计算器 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/million.html">100 万字小说要看多久？ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside>
+</div></main>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/icon.svg" alt="" width="38" height="38">读到几点</a><span>本地计算 · 无需注册 · 不上传阅读内容</span></div></footer></body></html>
