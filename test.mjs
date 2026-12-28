@@ -76,6 +76,10 @@ test("不同余量和日期范围都准确到达目标", () => {
     }
   }
 });
+const externalLinks = new Map([
+  ["/", "https://www.v2dao.com/"],
+  ["/million.html", "https://www.v2dao.com/novels"],
+]);
 const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 test("五页可抓取，标题和摘要唯一，canonical、结构化数据与本地资源一致", () => {
   const origin = "https://hellcase.github.io";
@@ -97,9 +101,13 @@ test("五页可抓取，标题和摘要唯一，canonical、结构化数据与�
       html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1],
     );
     assert.equal(json["@graph"][1].url, url);
-    for (const [, href] of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
+    for (const [, attr, href] of html.matchAll(/(src|href)=["']([^"']+)["']/g)) {
       const link = new URL(href, url);
-      assert.equal(link.origin, origin);
+      if (link.origin !== origin) {
+        assert.equal(attr, "href");
+        assert.equal(href, externalLinks.get(path));
+        continue;
+      }
       assert.ok(
         existsSync(
           new URL(link.pathname === "/" ? "index.html" : link.pathname.slice(1), import.meta.url),
@@ -115,4 +123,33 @@ test("五页可抓取，标题和摘要唯一，canonical、结构化数据与�
   assert.ok(read("robots.txt").includes(origin + "/sitemap.xml"));
   assert.ok(read("404.html").includes("noindex"));
   assert.equal(readFileSync(new URL("cover.png", import.meta.url)).readUInt32BE(16), 1200);
+});
+
+test("仅开放两处有适龄说明的阅读入口，站长验证只在首页 head", () => {
+  for (const name of ["index", "million", "count", "speed", "plan", "404"]) {
+    const html = read(name + ".html");
+    const expected = externalLinks.get(name === "index" ? "/" : "/" + name + ".html");
+    const links = [...html.matchAll(/<a [^>]*href="https:[^>]*>[^<]+<\/a>/g)];
+    assert.equal(links.length, expected ? 1 : 0);
+    if (expected) {
+      assert.ok(links[0][0].includes('href="' + expected + '"'));
+      assert.match(
+        links[0][0],
+        /target="_blank" rel="noopener" referrerpolicy="origin" aria-describedby="age-note"/,
+      );
+      assert.ok(
+        html.includes(links[0][0] + '<span id="age-note">（含成人内容，仅限 18 岁以上访问）'),
+      );
+    }
+    const head = html.split("</head>")[0];
+    for (const re of [
+      /<meta name="msvalidate\.01" content="[a-f0-9]{32}">/gi,
+      /<meta name="yandex-verification" content="[a-f0-9]{16}">/gi,
+    ]) {
+      assert.equal((head.match(re) || []).length, name === "index" ? 1 : 0);
+      assert.equal((html.match(re) || []).length, name === "index" ? 1 : 0);
+    }
+  }
+  assert.ok(!read("sitemap.xml").includes("v2dao.com"));
+  assert.equal(estimate(120 * 2500, 0, 500, 30).days, 20);
 });
