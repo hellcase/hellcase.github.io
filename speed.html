@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>中文阅读速度测试｜一分钟能读多少字 - 读到几点</title>
+ <meta name="description" content="用两篇原创中文故事计时默读，测每分钟阅读字数，再用一个细节问题检查理解。结果可直接带入小说阅读时间计算器，无需登录。">
+ <meta name="theme-color" content="#303276">
+ <link rel="canonical" href="https://hellcase.github.io/speed.html">
+ <link rel="icon" href="/icon.svg" type="image/svg+xml">
+ <meta property="og:locale" content="zh_CN">
+ <meta property="og:site_name" content="读到几点">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="中文阅读速度测试｜一分钟能读多少字 - 读到几点">
+ <meta property="og:description" content="用两篇原创中文故事计时默读，测每分钟阅读字数，再用一个细节问题检查理解。结果可直接带入小说阅读时间计算器，无需登录。">
+ <meta property="og:url" content="https://hellcase.github.io/speed.html">
+ <meta property="og:image" content="https://hellcase.github.io/cover.png">
+ <meta property="og:image:alt" content="读到几点，月夜里坐在书上的小猫">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <link rel="stylesheet" href="/style.css">
+ <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hellcase.github.io/#site","name":"读到几点","url":"https://hellcase.github.io/","inLanguage":"zh-CN"},{"@type":"WebApplication","name":"中文阅读速度测试","url":"https://hellcase.github.io/speed.html","description":"用两篇原创中文故事计时默读，测每分钟阅读字数，再用一个细节问题检查理解。结果可直接带入小说阅读时间计算器，无需登录。","inLanguage":"zh-CN","isPartOf":{"@id":"https://hellcase.github.io/#site"},"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}]}</script>
+ <script type="module" src="/app.js"></script>
+</head>
+<body data-tool="speed">
+<a href="#main" class="skip">跳到正文</a>
+<header><div class="wrap nav"><a class="brand" href="/"><img src="/icon.svg" alt="" width="38" height="38">读到几点</a>
+<nav aria-label="阅读工具"><a href="/">小说估时</a><a href="/speed.html" aria-current="page">阅读测速</a><a href="/count.html">字数统计</a><a href="/plan.html">读书计划</a><a href="/million.html">百万字指南</a></nav></div></header>
+<main id="main"><div class="scene"><div class="wrap">
+ <div class="heading"><h1>中文阅读速度测试</h1><p>读一篇没见过的短文，测测你每分钟读多少字。</p></div>
+ <img src="/evening.svg" width="800" height="330" class="art" fetchpriority="high" alt="">
+</div></div>
+<div class="wrap content">
+ <noscript>开启 JavaScript 可使用交互工具，下方的算例和说明可以直接阅读。</noscript>
+
+<section class="panel split">
+ <div class="controls">
+   <div class="row"><h2 id="story-title">末班车的灯</h2><button id="next" class="quiet" type="button">换一篇</button></div>
+   <p id="instructions">按平时看小说的速度默读。点开始后才会出现正文，读完立即结束，再回答一道小问题。</p>
+   <div id="story" hidden></div>
+   <div class="row actions"><button class="primary" id="timer" type="button">开始阅读</button><span id="clock">00:00</span></div>
+   <div id="question" hidden><p id="prompt"></p><div id="answers"></div><p id="feedback" role="status"></p></div>
+   <p id="notice" role="status"></p>
+ </div>
+ <div class="result" aria-live="polite">
+   <div class="result-label"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>你的默读速度</div>
+   <p class="total"><b id="score">—</b> 字/分钟</p>
+   <p class="sub" id="explain">计时从点「开始阅读」到点「读完了」为止，答题不计时。</p>
+   <a class="primary" id="apply" hidden href="/">用这个速度算读完时间 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ </div>
+</section>
+<article class="prose">
+ <h2>一分钟读多少字，怎么算？</h2>
+ <p>每分钟阅读字数等于正文里的文字数乘 60，再除以阅读秒数。举例说，读完 360 字花了 54 秒，速度就是每分钟 400 字。同样的速度读 3,000 字的一章，用时约 7 分 30 秒。</p>
+ <h2>怎样让测速接近平时读书的节奏？</h2>
+ <p>选一篇没读过的故事，把屏幕调到平时的字号。读到对话可以停一下，没看清也可以回看。答题时如果连细节都没记住，建议换另一篇，放慢一点重测。重复读同一篇会受记忆影响。</p>
+ <p>长篇小说里快节奏的对白常和费解的线索交错。还可以用<a href="/count.html">字数统计</a>数一段自己正在读的内容，另行计时几分钟。把两次的字数相加，再除以总用时，通常比只看最快那次更接近你平时的速度。</p>
+ <section class="faq"><h2>常见问题</h2><details><summary>为什么点了开始后不能暂停？</summary><p>计时包含中途停顿，便于知道这一段阅读实际占用了多少时间。遇到打断，可以点「换一篇」重新开始。</p></details><details><summary>标点会影响测试结果吗？</summary><p>句号和引号会影响你停顿的时间，但不计入文字数。计数排除标点、空白和标题，结果四舍五入到整数。</p></details><details><summary>测试能衡量理解能力吗？</summary><p>这里的问题只检查一个故事细节，无法衡量整体理解、记忆力或语言水平。</p></details></section>
+</article>
+ <aside><h2>继续探索</h2><div><a href="/">小说阅读时间计算器 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/count.html">在线中文字数统计 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/plan.html">阅读计划计算器 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/million.html">100 万字小说要看多久？ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></aside>
+</div></main>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/icon.svg" alt="" width="38" height="38">读到几点</a><span>本地计算 · 无需注册 · 不上传阅读内容</span></div></footer></body></html>
