@@ -77,6 +77,9 @@ function table(head, rows, caption) {
 function faq(items) {
   return `<section class="faq"><h2>常见问题</h2>${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</section>`;
 }
+function mainSiteLink(path, text) {
+  return `<a href="https://www.v2dao.com${path}" target="_blank" rel="noopener" referrerpolicy="origin" aria-describedby="age-note">${text}</a><span id="age-note">（含成人内容，仅限 18 岁以上访问）</span>`;
+}
 const home = `
 <section class="panel split" aria-label="小说估时工具">
   <div class="controls">
@@ -104,6 +107,9 @@ const home = `
   </div>
 </section>
 <article class="prose">
+ <h2>只记得读到第几章，怎么算剩余时间？</h2>
+ <p>在我们的 ${mainSiteLink("/", "V2DAO 主站")} 追书时，可以先看小说目录，记下最新一章和自己读完的那一章。比如已更新到第 200 章，读完了第 80 章，就还剩 120 章。</p>
+ <p>从剩下的章节里选三章，<a href="/count.html">统计字数</a>后取平均。假设每章约 2,500 字，剩下的 120 章就有 30 万字。每分钟读 500 字，每天读半小时，读完这 120 章需要 20 天。<a href="/#total=30" data-book="30">用 30 万字试算</a></p>
  <h2>不同长度的小说，分别要读多久？</h2>
  <p>假设每分钟读 500 字，每天读半小时，一天能读 15,000 字。一本 30 万字的小说刚好读 20 天。换成 100 万字，连续读大约需要 33 小时 20 分钟，分到每天则需要 67 天。</p>
  ${table(
@@ -121,7 +127,7 @@ const home = `
  )}
  <h2>怎么估算剩下的阅读时间？</h2>
  <p>先用全书字数减去已读字数，再除以每分钟读的字数。比如 80 万字已读四分之一，还剩 60 万字。每分钟读 400 字，需要 1,500 分钟，也就是 25 小时。每天通勤读 40 分钟，第 38 天就能读完。</p>
- <p>只知道读到第几章时，可以从头、中、尾各挑一章，<a href="/count.html">统计字数</a>后取平均，再乘剩余章数。长短章差别很大时，按卷分别估算更合适。想按章打卡，可以直接用<a href="/plan.html">阅读计划计算器</a>。</p>
+ <p>长短章差别大时，可以按卷分别估算。如果你习惯每次读完一整章，也可以直接<a href="/plan.html#unit=chapter&amp;total=200&amp;read=80&amp;days=20">把剩下的 120 章排进 20 天</a>，每天读 6 章。</p>
  ${faq([
    [
      "每分钟 500 字是标准阅读速度吗？",
@@ -290,6 +296,7 @@ const guide = `
  <a href="/plan.html#unit=chapter&amp;total=400&amp;days=30">查看 400 章的 30 天阅读清单</a>
  <h2>已读 40 万字，遇到连载更新怎么办？</h2>
  <p>如果总量停在 100 万字，剩下 60 万字，按每天读 15,000 字，还需要 40 天。若每天先更新 3,000 字，每天的净进度就只有 12,000 字，要 50 天才能追平。遇到断更、加更，按最新总字数重新算就行。</p>
+ <p>连载作品不一定每天更新。以我们的 ${mainSiteLink("/novels", "V2DAO 小说栏目")} 为例，选定一本书，连续两个周一晚上看看目录。假如最新章节从第 214 章变成第 228 章，一周新增 14 章，平均每天 2 章。每章约 1,500 字，日均更新量就是上例中的 3,000 字。</p>
  <p>当日更新量等于或超过日阅读量时，按这样的节奏就追不上连载。可以把目标换成读完当前卷，记录卷末的章节号，再用<a href="/plan.html">每日阅读计划</a>排出不受新章节影响的清单。</p>
  <h2>不清楚自己的阅读速度？</h2>
  <p>先做一次<a href="/speed.html">中文阅读速度测试</a>，再挑一章难度相近的小说，记下读完花的分钟数。比如 3,600 字用时 9 分钟，实际速度就是每分钟 400 字。此时表里第二行会比默认示例更适合你。</p>
@@ -344,7 +351,7 @@ for (const page of pages) {
  <title>${title}</title>
  <meta name="description" content="${page.desc}">
  <meta name="theme-color" content="#303276">
- <link rel="canonical" href="${url}">
+ <link rel="canonical" href="${url}">${page.key === "home" ? '\n <meta name="msvalidate.01" content="C564C62AFC19C3BE0AF1E3010637D911">\n <meta name="yandex-verification" content="7ee8589a647e4ea6">' : ""}
  <link rel="icon" href="/icon.svg" type="image/svg+xml">
  <meta property="og:locale" content="zh_CN">
  <meta property="og:site_name" content="读到几点">
